@@ -103,18 +103,20 @@
     "./assets/bracelet-collier.jpg"
   ];
   var currentSlide = 0;
+  var galleryMain = document.querySelector(".gallery-main");
   var mainImg = document.getElementById("gallery-main-img");
   var thumbBtns = document.querySelectorAll(".thumb-btn");
+  var dotBtns = document.querySelectorAll(".gallery-dot");
   var prevBtn = document.getElementById("gallery-prev");
   var nextBtn = document.getElementById("gallery-next");
   var zoomBtn = document.getElementById("gallery-zoom-btn");
 
   // Lightbox Zoom
   var lightboxModal = document.getElementById("lightbox-modal");
+  var lightboxStage = document.getElementById("lightbox-stage");
   var lightboxImg = document.getElementById("lightbox-img");
   var lightboxClose = document.getElementById("lightbox-close");
-  var lightboxPrev = document.getElementById("lightbox-prev");
-  var lightboxNext = document.getElementById("lightbox-next");
+  var lightboxThumbs = document.querySelectorAll(".lightbox-thumb");
 
   function setSlide(index) {
     currentSlide = (index + galleryImages.length) % galleryImages.length;
@@ -130,6 +132,12 @@
       lightboxImg.classList.remove("is-zoomed");
     }
     thumbBtns.forEach(function (btn, idx) {
+      btn.classList.toggle("active", idx === currentSlide);
+    });
+    dotBtns.forEach(function (btn, idx) {
+      btn.classList.toggle("active", idx === currentSlide);
+    });
+    lightboxThumbs.forEach(function (btn, idx) {
       btn.classList.toggle("active", idx === currentSlide);
     });
   }
@@ -149,7 +157,40 @@
     if (lightboxImg) lightboxImg.classList.remove("is-zoomed");
   }
 
+  function bindSwipe(el) {
+    if (!el) return;
+    var startX = 0;
+    el.addEventListener("touchstart", function (e) {
+      if (e.touches && e.touches.length === 1) {
+        startX = e.touches[0].clientX;
+      }
+    }, { passive: true });
+    el.addEventListener("touchend", function (e) {
+      if (!e.changedTouches || e.changedTouches.length !== 1) return;
+      if (lightboxImg && lightboxImg.classList.contains("is-zoomed")) return;
+      var diff = e.changedTouches[0].clientX - startX;
+      if (Math.abs(diff) > 40) {
+        setSlide(diff < 0 ? currentSlide + 1 : currentSlide - 1);
+      }
+    }, { passive: true });
+  }
+
+  bindSwipe(galleryMain);
+  bindSwipe(lightboxStage);
+
   thumbBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setSlide(Number(btn.getAttribute("data-index")) || 0);
+    });
+  });
+
+  dotBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setSlide(Number(btn.getAttribute("data-index")) || 0);
+    });
+  });
+
+  lightboxThumbs.forEach(function (btn) {
     btn.addEventListener("click", function () {
       setSlide(Number(btn.getAttribute("data-index")) || 0);
     });
@@ -160,8 +201,6 @@
   if (mainImg) mainImg.addEventListener("click", openLightbox);
   if (zoomBtn) zoomBtn.addEventListener("click", openLightbox);
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-  if (lightboxPrev) lightboxPrev.addEventListener("click", function () { setSlide(currentSlide - 1); });
-  if (lightboxNext) lightboxNext.addEventListener("click", function () { setSlide(currentSlide + 1); });
 
   if (lightboxImg) {
     lightboxImg.addEventListener("click", function (e) {
@@ -172,7 +211,7 @@
 
   if (lightboxModal) {
     lightboxModal.addEventListener("click", function (e) {
-      if (e.target === lightboxModal || e.target.id === "lightbox-stage") {
+      if (e.target === lightboxModal || e.target === lightboxStage) {
         closeLightbox();
       }
     });

@@ -34,14 +34,10 @@ function doPost(e) {
 
     sheet.appendRow([now, name, phoneFormatted, offer, price, status]);
 
-    /*
-     * OPTIONNEL : Notification par email à chaque nouvelle commande.
-     * Pour l'activer, supprimez les marques de commentaire /* et * / ci-dessous
-     * et remplacez "votre-email@gmail.com" par votre adresse email.
-     */
-    /*
+    // Notification par email vers votre Gmail
+    var recipient = "slawinajib68@gmail.com";
     MailApp.sendEmail({
-      to: "votre-email@gmail.com",
+      to: recipient,
       subject: "Nouvelle commande FABA : " + name + " (" + price + " MAD)",
       body:
         "Nouvelle commande reçue :\n\n" +
@@ -52,7 +48,6 @@ function doPost(e) {
         "Prix : " + price + " MAD\n" +
         "Statut : " + status
     });
-    */
 
     return ContentService
       .createTextOutput(JSON.stringify({ result: "success" }))
@@ -62,4 +57,12 @@ function doPost(e) {
       .createTextOutput(JSON.stringify({ result: "error", message: err.toString() }))
       .setMimeType(ContentService.MimeType.JSON);
   }
+}
+
+function testEmail() {
+  MailApp.sendEmail(
+    "slawinajib68@gmail.com",
+    "Test FABA",
+    "Les notifications Gmail fonctionnent !"
+  );
 }

@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=2" />
-  <script src="./config.js?v=2"></script>
+  <link rel="stylesheet" href="./styles.css?v=3" />
+  <script src="./config.js?v=3"></script>
 </head>
 <body>
 
@@ -50,6 +50,11 @@
             <button type="button" class="gallery-zoom-hint" id="gallery-zoom-btn" aria-label="Agrandir la photo">🔍 Zoom</button>
             <button type="button" class="gallery-nav prev" id="gallery-prev" aria-label="Photo précédente">‹</button>
             <button type="button" class="gallery-nav next" id="gallery-next" aria-label="Photo suivante">›</button>
+            <div class="gallery-dots" id="gallery-dots" aria-label="Navigation photos">
+              <button type="button" class="gallery-dot active" data-index="0" aria-label="Photo 1"></button>
+              <button type="button" class="gallery-dot" data-index="1" aria-label="Photo 2"></button>
+              <button type="button" class="gallery-dot" data-index="2" aria-label="Photo 3"></button>
+            </div>
           </div>
 
           <div class="gallery-thumbs" id="gallery-thumbs">
@@ -355,17 +360,25 @@
     </button>
   </div>
 
-  <!-- Lightbox Zoom plein écran -->
+  <!-- Lightbox Zoom plein écran (fond blanc épuré + miniatures) -->
   <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Zoom produit" hidden>
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fermer le zoom">✕</button>
-    <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Photo précédente">‹</button>
     <div class="lightbox-stage" id="lightbox-stage">
       <img id="lightbox-img" src="./assets/bracelet-1.jpg" alt="Zoom produit FABA" />
     </div>
-    <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Photo suivante">›</button>
-    <div class="lightbox-tip">Cliquez sur la photo pour zoomer / dézoomer</div>
+    <div class="lightbox-thumbs" id="lightbox-thumbs">
+      <button type="button" class="lightbox-thumb active" data-index="0" aria-label="Photo 1">
+        <img src="./assets/bracelet-1.jpg" alt="Vue principale" />
+      </button>
+      <button type="button" class="lightbox-thumb" data-index="1" aria-label="Photo 2">
+        <img src="./assets/bracelet-detail.jpg" alt="Zoom bracelet" />
+      </button>
+      <button type="button" class="lightbox-thumb" data-index="2" aria-label="Photo 3">
+        <img src="./assets/bracelet-collier.jpg" alt="Zoom collier" />
+      </button>
+    </div>
   </div>
 
-  <script src="./app.js?v=2"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>
