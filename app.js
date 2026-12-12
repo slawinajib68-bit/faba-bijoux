@@ -98,9 +98,7 @@
    * 4. Page produit (index.html) — Galerie photos
    * ----------------------------------------------------------- */
   var galleryImages = [
-    "./assets/bracelet-1.jpg",
-    "./assets/bracelet-detail.jpg",
-    "./assets/bracelet-fermoir.jpg"
+    "./assets/bracelet-1.jpg"
   ];
   var currentSlide = 0;
   var mainImg = document.getElementById("gallery-main-img");

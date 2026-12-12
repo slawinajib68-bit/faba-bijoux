@@ -165,7 +165,7 @@ input {
   overflow: hidden;
   background: var(--surface-champagne);
   box-shadow: var(--shadow-soft);
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
 }
 
 .gallery-main img {
