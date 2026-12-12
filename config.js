@@ -31,9 +31,9 @@ window.FABA_CONFIG = {
       oldPrice: 300
     },
     {
-      id: "2-pieces",
-      title: "Pack 2 Bracelets FABA",
-      subtitle: "1 pour vous + 1 à offrir • Économisez 50 DH",
+      id: "bracelet-collier",
+      title: "Pack Bracelet + Collier FABA",
+      subtitle: "L'ensemble complet Perles & Or • Économisez 50 DH",
       badge: "Le plus choisi",
       price: 350,
       oldPrice: 600
