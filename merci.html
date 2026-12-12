@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merci pour votre commande — FABA</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./config.js"></script>
+</head>
+<body>
+
+  <div class="announcement-bar">
+    <span><strong>Merci pour votre confiance</strong> • Paiement à la livraison </span>
+    <span class="ar">• شكراً على ثقتك</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-logo" id="brand-name-header">FABA</a>
+    </div>
+  </header>
+
+  <main class="thankyou-wrapper">
+    <div class="thankyou-card">
+      <div class="thankyou-check" aria-hidden="true">✓</div>
+
+      <h1 class="product-title" style="font-size:28px;">Merci ! Votre commande est enregistrée</h1>
+      <p class="product-subtitle-ar ar" style="margin-top:6px;">شكراً لكِ! تم تسجيل طلبك بنجاح</p>
+
+      <p class="product-lead" style="margin-top:12px;">
+        Notre équipe <strong id="ty-brand">FABA</strong> va vous appeler très vite sur votre numéro pour confirmer votre ville et votre adresse exacte avant l'expédition.
+      </p>
+      <p class="product-lead ar" style="margin-top:6px;">
+        غادي نتصلو بيك فـ أقرب وقت باش نأكدو المدينة والعنوان قبل ما نصيفطو ليك الكوموند.
+      </p>
+
+      <div class="thankyou-summary" id="ty-summary" style="display:none;">
+        <div><span>Cliente :</span> <strong id="ty-name"></strong></div>
+        <div><span>Téléphone :</span> <strong id="ty-phone"></strong></div>
+        <div><span>Offre choisie :</span> <strong id="ty-offer"></strong></div>
+        <div><span>Total à payer à la livraison :</span> <strong id="ty-price"></strong></div>
+      </div>
+
+      <a id="ty-whatsapp-btn" class="btn-whatsapp" href="https://wa.me/212645484730" target="_blank" rel="noopener noreferrer">
+        <span>Confirmer directement sur WhatsApp</span>
+      </a>
+
+      <a href="./index.html" class="back-link">← Retour à la page produit</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="footer-year">2026</span> <strong id="brand-name-footer">FABA</strong> — Paiement à la livraison partout au Maroc.</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FABA — Bracelet Perles &amp; Or | Paiement à la livraison au Maroc</title>
+  <meta name="description" content="Découvrez le bracelet FABA en perles nacrées et pampilles dorées. Résistant à l'eau, taille ajustable, livré dans son coffret chic partout au Maroc en 24h-48h. Paiement à la livraison." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>" />
+
+  <!-- Google Fonts : Playfair Display, Plus Jakarta Sans & Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./config.js"></script>
+</head>
+<body>
+
+  <!-- 1. Barre d'annonce -->
+  <div class="announcement-bar">
+    <span><strong>Livraison gratuite 24h–48h</strong> partout au Maroc • Paiement à la livraison </span>
+    <span class="ar">• التوصيل مجاني لجميع مدن المغرب والدفع عند الاستلام</span>
+  </div>
+
+  <!-- 2. En-tête minimaliste -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-logo" id="brand-name-header">FABA</a>
+      <span class="brand-sub">✓ Vérification avant paiement</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. Section Hero orientée conversion -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+
+        <!-- Galerie photo produit -->
+        <div class="gallery-wrapper">
+          <div class="gallery-main">
+            <img
+              id="gallery-main-img"
+              src="./assets/bracelet-1.jpg"
+              alt="Bracelet FABA en perles nacrées et pampilles dorées"
+              width="768"
+              height="1024"
+            />
+            <span class="gallery-badge">✨ Coffret chic inclus</span>
+            <button type="button" class="gallery-nav prev" id="gallery-prev" aria-label="Photo précédente">‹</button>
+            <button type="button" class="gallery-nav next" id="gallery-next" aria-label="Photo suivante">›</button>
+          </div>
+
+          <div class="gallery-thumbs" id="gallery-thumbs">
+            <button type="button" class="thumb-btn active" data-index="0" aria-label="Vue principale">
+              <img src="./assets/bracelet-1.jpg" alt="Bracelet FABA vue complète" />
+            </button>
+            <button type="button" class="thumb-btn" data-index="1" aria-label="Détail perles et pampilles dorées">
+              <img src="./assets/bracelet-detail.jpg" alt="Détail des perles nacrées et pastilles dorées" />
+            </button>
+            <button type="button" class="thumb-btn" data-index="2" aria-label="Fermoir et chaînette ajustable">
+              <img src="./assets/bracelet-fermoir.jpg" alt="Fermoir doré et chaînette d'extension ajustable" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Infos produit + Sélecteur d'offre + Formulaire COD -->
+        <div class="product-info">
+          <div class="rating-row">
+            <span class="stars" aria-label="5 étoiles">★★★★★</span>
+            <span><strong>4.9/5</strong> • +340 clientes satisfaites au Maroc</span>
+          </div>
+
+          <h1 class="product-title">Bracelet Perles &amp; Or — Douceur &amp; Raffinement</h1>
+          <p class="product-subtitle-ar ar">سوار اللؤلؤ والذهب الراقي • أناقة يومية ناعمة</p>
+
+          <p class="product-lead">
+            L'alliance parfaite entre la délicatesse des perles nacrées et l'éclat de fines pampilles dorées. Taille ajustable, résiste à l'eau, ne noircit pas et arrive prêt à offrir.
+          </p>
+
+          <div class="price-box">
+            <span class="price-current" id="display-price">200 DH</span>
+            <span class="price-old" id="display-old-price">300 DH</span>
+            <span class="price-tag" id="display-savings">Économisez 100 DH</span>
+          </div>
+
+          <!-- Sélecteur d'offre -->
+          <div class="offers-group" role="radiogroup" aria-label="Choisissez votre offre">
+            <span class="offers-label">1. Choisissez votre offre <span class="ar">/ اختاري العرض ديالك</span></span>
+            <div id="offers-container"></div>
+          </div>
+
+          <!-- 4. Formulaire COD Ultra-Simple (strictement 2 champs visibles) -->
+          <div class="order-card" id="order-form">
+            <div class="order-card-head">
+              <h2>Commander maintenant • <span class="ar">أطلبي الآن</span></h2>
+              <p>Paiement à la réception uniquement <span class="ar">• الدفع عند الاستلام</span></p>
+            </div>
+
+            <form class="cod-form" id="cod-order-form" novalidate>
+              <!-- Champ anti-spam caché (honeypot) -->
+              <div class="honeypot-field" aria-hidden="true">
+                <label for="website">Site web</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="form-field">
+                <label for="customer-name">
+                  <span>Nom complet</span>
+                  <span class="ar">الاسم الكامل</span>
+                </label>
+                <input
+                  type="text"
+                  id="customer-name"
+                  name="name"
+                  placeholder="Ex : Salma Benali / سلمى بنعلي"
+                  autocomplete="name"
+                  required
+                />
+                <span class="field-error" id="error-name"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="customer-phone">
+                  <span>Numéro de téléphone</span>
+                  <span class="ar">رقم الهاتف</span>
+                </label>
+                <input
+                  type="tel"
+                  id="customer-phone"
+                  name="phone"
+                  placeholder="06 XX XX XX XX"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  required
+                />
+                <span class="field-error" id="error-phone"></span>
+              </div>
+
+              <button type="submit" class="btn-submit" id="submit-btn">
+                <span>Confirmer ma commande • <span class="ar">تأكيد الطلب</span></span>
+              </button>
+            </form>
+
+            <p class="form-reassurance">
+              📞 Notre équipe vous contactera rapidement par téléphone ou WhatsApp pour confirmer votre ville et votre adresse avant l'envoi.
+              <br />
+              <span class="ar">غادي نتواصلو معاك باش نأكدو المدينة والعنوان قبل ما نصيفطو ليك الكوموند.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Bandeau de réassurance -->
+    <section class="trust-section" aria-label="Nos garanties">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">🚚</div>
+          <div class="trust-title">Livraison 24h–48h</div>
+          <div class="trust-desc ar">التوصيل سريع لجميع مدن المغرب</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">💵</div>
+          <div class="trust-title">Paiement à la livraison</div>
+          <div class="trust-desc ar">الدفع عند الاستلام فقط</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🔍</div>
+          <div class="trust-title">Vérifiez avant de payer</div>
+          <div class="trust-desc ar">تقدري تقلبي الكوموند قبل ما تخلصي</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🎁</div>
+          <div class="trust-title">Coffret élégant inclus</div>
+          <div class="trust-desc ar">كيجي فـ بواط شيك واجدة للهدية</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Détails & avantages produit -->
+    <section class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Pourquoi vous allez l'adorer</div>
+          <h2 class="section-title">Un bijou pensé pour durer et briller chaque jour</h2>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <h3>✨ Finition dorée durable <span class="ar">(ما كيكحالش مع الما)</span></h3>
+            <p>Conçu avec un placage doré soigné qui résiste à l'eau du quotidien et garde son éclat chaleureux sans noircir.</p>
+          </article>
+          <article class="benefit-card">
+            <h3>🤍 Perles nacrées &amp; pampilles dorées</h3>
+            <p>Chaque perle lumineuse est accompagnée de petites pastilles dorées qui bougent délicatement avec votre poignet pour un rendu chic et féminin.</p>
+          </article>
+          <article class="benefit-card">
+            <h3>📏 Taille ajustable &amp; confort léger</h3>
+            <p>Grâce à sa chaînette d'extension dorée et son fermoir sécurisé, il s'adapte facilement à tous les poignets et se porte du matin au soir.</p>
+          </article>
+          <article class="benefit-card">
+            <h3>🎁 Idée cadeau prête à offrir <span class="ar">(بواط شيك)</span></h3>
+            <p>Livré dans un écrin doux champagne qui protège le bracelet et fait immédiatement plaisir, que ce soit pour vous ou pour un cadeau.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. AVIS CLIENTES : Modifiez facilement les noms, villes et commentaires ci-dessous -->
+    <section class="section-block reviews-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Avis vérifiés</div>
+          <h2 class="section-title">Elles l'ont adopté partout au Maroc</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <!-- AVIS 1 -->
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="review-text" style="margin-top:8px;">
+                « Reçu en 24h à Casablanca. La qualité est bluffante pour le prix, la pierre brille vraiment et le coffret est magnifique. <span class="ar">تبارك الله غزال بزاف!</span> »
+              </p>
+            </div>
+            <div class="review-author">
+              <strong>Kenza M. — Casablanca</strong>
+              <span class="review-verified">✓ Achat vérifié</span>
+            </div>
+          </article>
+
+          <!-- AVIS 2 -->
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="review-text" style="margin-top:8px;">
+                « <span class="ar">وصلني فـ الرباط وقلبتو قبل ما نخلص، ما كيتبدلش لونو مع الما وفينيسيون نقية بزاف.</span> J'ai pris le pack de 2 pour offrir à ma sœur. »
+              </p>
+            </div>
+            <div class="review-author">
+              <strong>Nadia B. — Rabat</strong>
+              <span class="review-verified">✓ Achat vérifié</span>
+            </div>
+          </article>
+
+          <!-- AVIS 3 -->
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="review-text" style="margin-top:8px;">
+                « Très chic au poignet, ni trop gros ni trop fin. Service client adorable sur WhatsApp et livraison rapide jusqu'à Marrakech. »
+              </p>
+            </div>
+            <div class="review-author">
+              <strong>Yasmine E. — Marrakech</strong>
+              <span class="review-verified">✓ Achat vérifié</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Mini FAQ accordéon -->
+    <section class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Questions fréquentes</div>
+          <h2 class="section-title">Tout savoir avant de commander</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Est-ce que le bracelet noircit avec l'eau ? <span class="ar">/ واش كيكحال مع الما؟</span></span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel" style="max-height: 200px;">
+              <div class="faq-panel-inner">
+                Non, il bénéficie d'un placage doré de haute qualité conçu pour résister à l'eau du quotidien sans noircir (<span class="ar">جودة ممتازة وما كيكحالش مع الما</span>). Pour garder son éclat des années, évitez simplement le contact direct avec le parfum ou les produits ménagers.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Quel est le délai de livraison ? <span class="ar">/ شحال كياخد التوصيل؟</span></span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                La livraison est rapide partout au Maroc : <strong>24h à 48h</strong> dans la majorité des villes (Casablanca, Rabat, Marrakech, Tanger, Agadir, Fès, Meknès...) et jusqu'à 72h pour les zones plus éloignées.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Comment se passe le paiement ? <span class="ar">/ كيفاش غادي نخلص؟</span></span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Vous ne payez rien en ligne ! Le paiement se fait en espèces directement au livreur à la réception (<span class="ar">الدفع عند الاستلام</span>), après avoir vérifié votre commande (<span class="ar">تقدري تقلبي الكوموند قبل ما تخلصي</span>).
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Et si je souhaite échanger ? <span class="ar">/ وإلى بغيت نبدل؟</span></span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Vous avez le droit de vérifier votre bracelet devant le livreur avant de régler. En cas de souci ou si vous souhaitez un échange, notre service client WhatsApp reste disponible pour vous accompagner rapidement.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="footer-year">2026</span> <strong id="brand-name-footer">FABA</strong> — Tous droits réservés • Paiement à la livraison partout au Maroc.</p>
+    </div>
+  </footer>
+
+  <!-- 9. Bouton WhatsApp flottant discret -->
+  <a
+    id="whatsapp-float-btn"
+    class="whatsapp-float"
+    href="https://wa.me/212645484730"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Poser une question sur WhatsApp"
+    title="Une question ? Écrivez-nous sur WhatsApp"
+  >
+    <svg width="26" height="26" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16.01 3C8.83 3 3 8.83 3 16c0 2.3.6 4.54 1.75 6.52L3 29l6.65-1.74A12.95 12.95 0 0 0 16.01 29C23.18 29 29 23.17 29 16S23.18 3 16.01 3zm7.58 18.23c-.32.9-1.85 1.72-2.56 1.83-.66.1-1.5.14-2.42-.15-.56-.18-1.28-.42-2.2-.82-3.87-1.67-6.4-5.57-6.59-5.83-.19-.26-1.57-2.09-1.57-3.99s1-2.83 1.35-3.22c.35-.39.77-.49 1.03-.49h.74c.24 0 .56-.09.87.66.32.77 1.09 2.66 1.19 2.85.1.19.16.42.03.68-.13.26-.19.42-.39.65-.19.23-.41.51-.58.68-.19.19-.39.4-.17.79.23.39 1.01 1.66 2.17 2.69 1.49 1.33 2.75 1.74 3.14 1.93.39.19.62.16.85-.1.23-.26.97-1.13 1.23-1.52.26-.39.52-.32.87-.19.35.13 2.26 1.07 2.65 1.26.39.19.65.29.74.45.1.16.1.93-.22 1.83z"/>
+    </svg>
+  </a>
+
+  <!-- Bouton fixe mobile -->
+  <div class="mobile-sticky-cta" id="mobile-sticky-cta">
+    <div class="sticky-price">
+      <strong id="sticky-price-text">200 DH</strong>
+      <span>Livraison gratuite 24-48h</span>
+    </div>
+    <button type="button" class="sticky-btn" id="sticky-order-btn">
+      Commander / <span class="ar">أطلبي الآن</span>
+    </button>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
