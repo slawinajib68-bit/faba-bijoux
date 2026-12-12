@@ -98,13 +98,23 @@
    * 4. Page produit (index.html) — Galerie photos
    * ----------------------------------------------------------- */
   var galleryImages = [
-    "./assets/bracelet-1.jpg"
+    "./assets/bracelet-1.jpg",
+    "./assets/bracelet-detail.jpg",
+    "./assets/bracelet-collier.jpg"
   ];
   var currentSlide = 0;
   var mainImg = document.getElementById("gallery-main-img");
   var thumbBtns = document.querySelectorAll(".thumb-btn");
   var prevBtn = document.getElementById("gallery-prev");
   var nextBtn = document.getElementById("gallery-next");
+  var zoomBtn = document.getElementById("gallery-zoom-btn");
+
+  // Lightbox Zoom
+  var lightboxModal = document.getElementById("lightbox-modal");
+  var lightboxImg = document.getElementById("lightbox-img");
+  var lightboxClose = document.getElementById("lightbox-close");
+  var lightboxPrev = document.getElementById("lightbox-prev");
+  var lightboxNext = document.getElementById("lightbox-next");
 
   function setSlide(index) {
     currentSlide = (index + galleryImages.length) % galleryImages.length;
@@ -115,9 +125,28 @@
         mainImg.style.opacity = "1";
       };
     }
+    if (lightboxImg) {
+      lightboxImg.src = galleryImages[currentSlide];
+      lightboxImg.classList.remove("is-zoomed");
+    }
     thumbBtns.forEach(function (btn, idx) {
       btn.classList.toggle("active", idx === currentSlide);
     });
+  }
+
+  function openLightbox() {
+    if (!lightboxModal || !lightboxImg) return;
+    lightboxImg.src = galleryImages[currentSlide];
+    lightboxImg.classList.remove("is-zoomed");
+    lightboxModal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    if (!lightboxModal) return;
+    lightboxModal.hidden = true;
+    document.body.style.overflow = "";
+    if (lightboxImg) lightboxImg.classList.remove("is-zoomed");
   }
 
   thumbBtns.forEach(function (btn) {
@@ -128,6 +157,32 @@
 
   if (prevBtn) prevBtn.addEventListener("click", function () { setSlide(currentSlide - 1); });
   if (nextBtn) nextBtn.addEventListener("click", function () { setSlide(currentSlide + 1); });
+  if (mainImg) mainImg.addEventListener("click", openLightbox);
+  if (zoomBtn) zoomBtn.addEventListener("click", openLightbox);
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightboxPrev) lightboxPrev.addEventListener("click", function () { setSlide(currentSlide - 1); });
+  if (lightboxNext) lightboxNext.addEventListener("click", function () { setSlide(currentSlide + 1); });
+
+  if (lightboxImg) {
+    lightboxImg.addEventListener("click", function (e) {
+      e.stopPropagation();
+      lightboxImg.classList.toggle("is-zoomed");
+    });
+  }
+
+  if (lightboxModal) {
+    lightboxModal.addEventListener("click", function (e) {
+      if (e.target === lightboxModal || e.target.id === "lightbox-stage") {
+        closeLightbox();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lightboxModal && !lightboxModal.hidden) {
+      closeLightbox();
+    }
+  });
 
   /* -----------------------------------------------------------
    * 5. Sélecteur d'offre dynamique depuis config.js

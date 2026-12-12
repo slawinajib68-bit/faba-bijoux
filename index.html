@@ -47,6 +47,21 @@
               height="1200"
             />
             <span class="gallery-badge">✨ Coffret chic inclus</span>
+            <button type="button" class="gallery-zoom-hint" id="gallery-zoom-btn" aria-label="Agrandir la photo">🔍 Zoom</button>
+            <button type="button" class="gallery-nav prev" id="gallery-prev" aria-label="Photo précédente">‹</button>
+            <button type="button" class="gallery-nav next" id="gallery-next" aria-label="Photo suivante">›</button>
+          </div>
+
+          <div class="gallery-thumbs" id="gallery-thumbs">
+            <button type="button" class="thumb-btn active" data-index="0" aria-label="Vue principale">
+              <img src="./assets/bracelet-1.jpg" alt="Bracelet et collier perles FABA" />
+            </button>
+            <button type="button" class="thumb-btn" data-index="1" aria-label="Zoom bracelet au poignet">
+              <img src="./assets/bracelet-detail.jpg" alt="Zoom HD sur le bracelet perles et or" />
+            </button>
+            <button type="button" class="thumb-btn" data-index="2" aria-label="Zoom collier et boucle">
+              <img src="./assets/bracelet-collier.jpg" alt="Zoom HD sur le collier perles et or" />
+            </button>
           </div>
         </div>
 
@@ -338,6 +353,17 @@
     <button type="button" class="sticky-btn" id="sticky-order-btn">
       Commander / <span class="ar">أطلبي الآن</span>
     </button>
+  </div>
+
+  <!-- Lightbox Zoom plein écran -->
+  <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Zoom produit" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fermer le zoom">✕</button>
+    <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Photo précédente">‹</button>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img id="lightbox-img" src="./assets/bracelet-1.jpg" alt="Zoom produit FABA" />
+    </div>
+    <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Photo suivante">›</button>
+    <div class="lightbox-tip">Cliquez sur la photo pour zoomer / dézoomer</div>
   </div>
 
   <script src="./app.js"></script>
